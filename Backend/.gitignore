@@ -1,0 +1,12 @@
+# Build output
+/target/
+
+# Local secrets and machine-specific configuration
+/src/main/resources/application.properties
+/src/main/resources/application-local.properties
+.env
+
+# IDE files
+.idea/
+.vscode/
+*.iml

@@ -1,60 +1,96 @@
-# Backend – Spring Boot Setup
+# Backend – Social Media Analytics
 
-## Current development status
+Spring Boot REST API for the Social Media Analytics project. The backend connects to the MySQL database and exposes post data through REST endpoints.
 
-The Spring Boot backend project has been generated locally and successfully started on the development machine.
+## Technology stack
 
-Verified local environment:
-- Java: 25.0.1 LTS
-- Spring Boot: 4.2.1
-- Build tool: Maven Wrapper
-- Web server: Embedded Apache Tomcat on port 8080
-- Database: MySQL 8.0.46
-- Database name: social_media_analytics
-- JDBC connection: successful
-- JPA EntityManagerFactory: initialized successfully
-
-## Dependencies
-
-The project uses:
-- Spring Web
+- Java 25
+- Spring Boot 4.2.1
+- Maven Wrapper
+- Spring Web MVC
 - Spring Data JPA
-- MySQL Driver
-- Validation
+- MySQL 8
+- Jakarta Validation
 
-## Run locally
+## Project structure
 
-From the backend project directory, run:
+```text
+Backend/
+├── .mvn/
+│   └── wrapper/
+│       └── maven-wrapper.properties
+├── src/
+│   └── main/
+│       ├── java/com/socialmedia/social_media_analytics/
+│       │   ├── SocialMediaAnalyticsApplication.java
+│       │   ├── controller/
+│       │   │   └── PostController.java
+│       │   ├── entity/
+│       │   │   └── Post.java
+│       │   └── repository/
+│       │       └── PostRepository.java
+│       └── resources/
+│           └── application-example.properties
+├── .gitignore
+├── mvnw
+├── mvnw.cmd
+└── pom.xml
+```
+
+## Database setup
+
+1. Install and start MySQL Server.
+2. Create the database named `social_media_analytics`.
+3. Run the SQL scripts in the repository's `Database/` folder in this order:
+   - `schema.sql`
+   - `sample-data.sql`
+
+The sample records are demonstration data, not live social-media data.
+
+## Local configuration
+
+Create your own local file:
+
+`src/main/resources/application.properties`
+
+Use the example configuration in `src/main/resources/application-example.properties`. Set your database password through the `DB_PASSWORD` environment variable.
+
+For Windows PowerShell, set it in the terminal before starting the app:
+
+```powershell
+$env:DB_PASSWORD="your-local-mysql-password"
+```
+
+Do not upload your local `application.properties`, database password, or other credentials to GitHub. The local configuration file is excluded by `.gitignore`.
+
+## Run the backend
+
+Open PowerShell in the `Backend` directory and run:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-The server starts at:
+The application runs at:
 
-```
-http://localhost:8080
-```
+`http://localhost:8080`
 
-At this stage, the application startup and MySQL connectivity have been verified. REST endpoints and entity/repository classes are the next implementation tasks.
+## Available API
 
-## Database configuration
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/posts` | Returns all posts from the database |
 
-Configure the local connection in `src/main/resources/application.properties`:
+Test the endpoint in a browser or API client:
 
-```properties
-spring.application.name=social-media-analytics
-spring.datasource.url=jdbc:mysql://localhost:3306/social_media_analytics
-spring.datasource.username=root
-spring.datasource.password=YOUR_LOCAL_PASSWORD
-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
-spring.jpa.hibernate.ddl-auto=none
-spring.jpa.show-sql=true
-spring.jpa.properties.hibernate.format_sql=true
-```
+`http://localhost:8080/api/posts`
 
-Replace `YOUR_LOCAL_PASSWORD` with the password configured on your own machine. Do not commit real passwords or other credentials to GitHub.
+The GET endpoint was tested locally and successfully returned the three sample post records from MySQL.
 
-## Important
+## Current implementation
 
-This document records the locally verified setup. The actual Java source project has not yet been committed to this repository. It will be added after the API implementation is created and tested.
+- Spring Boot application entry point
+- `Post` JPA entity mapped to the `posts` table
+- `PostRepository` using Spring Data JPA
+- `PostController` exposing the GET `/api/posts` endpoint
+- MySQL connection configured through an environment variable

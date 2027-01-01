@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Java / Maven
+*.class
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Local database configuration and secrets
+application.properties
+**/application.properties
+.env
+.env.*
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+# Local project files (Backend is maintained separately)
+/src/
+/pom.xml
+/mvnw
+/mvnw.cmd
+/.mvn/
+/HELP.md
+/.gitattributes
+/.gitignore-local-backup

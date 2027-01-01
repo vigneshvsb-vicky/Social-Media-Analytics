@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Social Media Analytics | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <div>
+                <h2>SocialPulse</h2>
+                <span>ANALYTICS PLATFORM</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="#platform-section" class="nav-link">
+                <span class="nav-icon">◉</span>
+                Platforms
+            </a>
+
+            <a href="#visualization" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Visualizations
+            </a>
+
+            <a href="#daily-section" class="nav-link">
+                <span class="nav-icon">◷</span>
+                Daily Analytics
+            </a>
+
+            <a href="#recent-posts" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Recent Posts
+            </a>
+
+            <a href="#export-section" class="nav-link">
+                <span class="nav-icon">⇩</span>
+                Export Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <div class="help-icon">✦</div>
+                <h4>Analytics Insights</h4>
+                <p>Track performance and understand your social media growth.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="profile-avatar">SA</div>
+                <div>
+                    <strong>Analytics Team</strong>
+                    <span>Dashboard User</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div class="mobile-brand">
+                <div class="brand-logo">S</div>
+                <h2>SocialPulse</h2>
+            </div>
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="breadcrumb-divider">/</span>
+                <strong>Dashboard</strong>
+            </div>
+
+            <div class="header-right">
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    Live Analytics
+                </div>
+
+                <div class="header-date">
+                    <span class="date-icon">◷</span>
+                    Performance Overview
+                </div>
+            </div>
+
+        </header>
+
+
+        <main class="dashboard-main">
+
+            <!-- PAGE INTRO -->
+            <section class="welcome-section">
+
+                <div>
+                    <span class="eyebrow">SOCIAL MEDIA PERFORMANCE</span>
+                    <h1>Analytics Dashboard</h1>
+                    <p>Monitor your social media performance and discover meaningful insights.</p>
+                </div>
+
+                <div class="welcome-badge">
+                    <span class="welcome-badge-icon">✦</span>
+                    Data-driven insights
+                </div>
+
+            </section>
+
+
+            <!-- FILTERS -->
+            <section class="filter-section">
+
+                <div class="filter-heading">
+                    <div class="section-icon">⚙</div>
+                    <div>
+                        <h3>Filter Analytics</h3>
+                        <p>Customize the data displayed on your dashboard.</p>
+                    </div>
+                </div>
+
+                <div class="filter-controls">
+
+                    <div class="filter-group">
+                        <label for="platformFilter">Platform</label>
+                        <select id="platformFilter">
+                            <option value="all">All Platforms</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="Facebook">Facebook</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="startDate">From Date</label>
+                        <input type="date" id="startDate">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="endDate">To Date</label>
+                        <input type="date" id="endDate">
+                    </div>
+
+                    <button id="resetFilters" class="reset-button">
+                        ↺ Reset Filters
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- OVERALL ANALYTICS -->
+            <section class="dashboard-section" id="overview">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">OVERVIEW</span>
+                        <h2>Overall Analytics</h2>
+                        <p>Your social media performance at a glance.</p>
+                    </div>
+                    <span class="section-tag">Key Metrics</span>
+                </div>
+
+                <div class="analytics-container">
+
+                    <div class="analytics-card card-blue">
+                        <div class="metric-top">
+                            <span class="metric-icon">▤</span>
+                            <span class="metric-label">CONTENT</span>
+                        </div>
+                        <h3>Total Posts</h3>
+                        <p id="totalPosts">0</p>
+                        <span class="metric-note">Published posts</span>
+                    </div>
+
+                    <div class="analytics-card card-pink">
+                        <div class="metric-top">
+                            <span class="metric-icon">♥</span>
+                            <span class="metric-label">INTERACTIONS</span>
+                        </div>
+                        <h3>Total Likes</h3>
+                        <p id="totalLikes">0</p>
+                        <span class="metric-note">Audience likes</span>
+                    </div>
+
+                    <div class="analytics-card card-purple">
+                        <div class="metric-top">
+                            <span class="metric-icon">☰</span>
+                            <span class="metric-label">FEEDBACK</span>
+                        </div>
+                        <h3>Total Comments</h3>
+                        <p id="totalComments">0</p>
+                        <span class="metric-note">Audience comments</span>
+                    </div>
+
+                    <div class="analytics-card card-orange">
+                        <div class="metric-top">
+                            <span class="metric-icon">◉</span>
+                            <span class="metric-label">VISIBILITY</span>
+                        </div>
+                        <h3>Total Reach</h3>
+                        <p id="totalReach">0</p>
+                        <span class="metric-note">People reached</span>
+                    </div>
+
+                    <div class="analytics-card card-green engagement-card">
+                        <div class="metric-top">
+                            <span class="metric-icon">↗</span>
+                            <span class="metric-label">PERFORMANCE</span>
+                        </div>
+                        <h3>Engagement Rate</h3>
+                        <p id="overallEngagementRate">0%</p>
+                        <span class="metric-note">Overall engagement</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PLATFORM ANALYTICS -->
+            <section class="dashboard-section" id="platform-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">CHANNEL PERFORMANCE</span>
+                        <h2>Platform Analytics</h2>
+                        <p>Understand how each social media platform performs.</p>
+                    </div>
+                </div>
+
+                <div id="platformAnalytics" class="platform-container"></div>
+
+            </section>
+
+
+            <!-- TOP PERFORMING POST -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">CONTENT INSIGHTS</span>
+                        <h2>Top Performing Post</h2>
+                        <p>Discover the post generating the highest engagement.</p>
+                    </div>
+                    <span class="section-tag highlight-tag">Top Performer</span>
+                </div>
+
+                <div class="feature-card top-post-card" id="topPostCard">
+
+                    <div class="top-post-icon">🏆</div>
+
+                    <div class="top-post-content">
+                        <span class="feature-label">BEST CONTENT</span>
+                        <h3 id="topPostCaption">No posts available</h3>
+
+                        <div class="post-meta">
+                            <p><strong>Platform:</strong> <span id="topPostPlatform">-</span></p>
+                            <p><strong>Post Type:</strong> <span id="topPostType">-</span></p>
+                        </div>
+                    </div>
+
+                    <div class="top-post-rate">
+                        <span>Engagement Rate</span>
+                        <strong id="topPostRate">0%</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ENGAGEMENT COMPARISON -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">PLATFORM COMPARISON</span>
+                        <h2>Engagement Comparison</h2>
+                        <p>Compare likes, comments and shares across platforms.</p>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Engagement by Platform</h3>
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+
+            </section>
+
+
+            <!-- BEST PLATFORM -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">PERFORMANCE INSIGHTS</span>
+                        <h2>Best Performing Platform</h2>
+                        <p>Identify the platform with the highest engagement rate.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card best-platform-card">
+                    <div class="best-platform-icon">✦</div>
+
+                    <div>
+                        <span class="feature-label">TOP PLATFORM</span>
+                        <h3 id="bestPlatformName">Waiting for data...</h3>
+                        <p>Engagement Rate: <strong id="bestPlatformRate">0%</strong></p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ANALYTICS SUMMARY -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">REPORTING</span>
+                        <h2>Analytics Summary</h2>
+                        <p>A quick summary of your overall social media activity.</p>
+                    </div>
+                </div>
+
+                <div class="summary-container">
+
+                    <div class="summary-card">
+                        <span class="summary-icon">↗</span>
+                        <h3>Total Engagements</h3>
+                        <p id="totalEngagements">0</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <span class="summary-icon">♥</span>
+                        <h3>Average Likes</h3>
+                        <p id="averageLikes">0</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <span class="summary-icon">◉</span>
+                        <h3>Average Reach</h3>
+                        <p id="averageReach">0</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <span class="summary-icon">↗</span>
+                        <h3>Total Shares</h3>
+                        <p id="totalShares">0</p>
+                    </div>
+
+                </div>
+
+                <div class="feature-card summary-description">
+                    <span class="feature-label">INSIGHTS SUMMARY</span>
+                    <p id="analyticsSummaryText">Analytics summary will appear here.</p>
+                </div>
+
+            </section>
+
+
+            <!-- EXPORT REPORTS -->
+            <section class="dashboard-section" id="export-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">DOWNLOAD CENTER</span>
+                        <h2>Export Reports</h2>
+                        <p>Download your filtered analytics data for further analysis.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card export-card">
+
+                    <div class="export-info">
+                        <div class="export-icon">⇩</div>
+                        <div>
+                            <h3>Download Analytics Reports</h3>
+                            <p>Choose your preferred report format.</p>
+                        </div>
+                    </div>
+
+                    <div class="export-actions">
+                        <button id="exportCSV" class="export-button csv-button">
+                            ↓ Download CSV
+                        </button>
+
+                        <button id="exportExcel" class="export-button excel-button">
+                            ↓ Download Excel
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PLATFORM CHARTS -->
+            <section class="dashboard-section" id="visualization">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">DATA VISUALIZATION</span>
+                        <h2>Platform Data Visualization</h2>
+                        <p>Visual insights into platform performance and content distribution.</p>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+
+                    <div class="chart-card">
+                        <h3>Likes by Platform</h3>
+                        <canvas id="likesChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Post Distribution</h3>
+                        <canvas id="postsChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DAILY ANALYTICS -->
+            <section class="dashboard-section" id="daily-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">TREND ANALYSIS</span>
+                        <h2>Date-wise Analytics</h2>
+                        <p>Track changes in likes, comments and reach over time.</p>
+                    </div>
+                </div>
+
+                <div class="chart-card daily-chart-card">
+                    <h3>Daily Engagement Trends</h3>
+                    <canvas id="dailyEngagementChart"></canvas>
+                </div>
+
+            </section>
+
+
+            <!-- RECENT POSTS -->
+            <section class="dashboard-section" id="recent-posts">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">CONTENT MANAGEMENT</span>
+                        <h2>Recent Posts</h2>
+                        <p>Review the performance of your published content.</p>
+                    </div>
+                    <span class="section-tag">Post Details</span>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Platform</th>
+                                <th>Post Type</th>
+                                <th>Caption</th>
+                                <th>Likes</th>
+                                <th>Comments</th>
+                                <th>Shares</th>
+                                <th>Reach</th>
+                                <th>Engagement Rate</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="postsTableBody"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <div>
+                    <strong>SocialPulse Analytics</strong>
+                    <p>Data-Driven Social Media Analytics and Insights Platform</p>
+                </div>
+
+                <span>Built for smarter social media decisions.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
